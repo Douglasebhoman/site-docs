@@ -16,20 +16,27 @@ Eleventy 3.1.6 is installed by npm from `package.json`. You do not install it se
 
 ## Step-by-step guide
 
-1. Clone the repository and move into it:
+1. Clone the repository:
 
     ```bash
     git clone https://github.com/Douglasebhoman/douglasebhoman.github.io.git
+    ```
+
+    Already cloned? Run `git pull` in the folder instead.
+
+2. Move into the folder:
+
+    ```bash
     cd douglasebhoman.github.io
     ```
 
-2. Install the exact dependency versions from the lockfile:
+3. Install the exact dependency versions from the lockfile:
 
     ```bash
     npm ci
     ```
 
-3. Start the local server:
+4. Start the local server:
 
     ```bash
     npm start
@@ -37,9 +44,9 @@ Eleventy 3.1.6 is installed by npm from `package.json`. You do not install it se
 
     This runs `eleventy --serve`. It builds the site into `_site/`, serves it, and rebuilds when you save a file.
 
-4. Open the address Eleventy prints in the terminal, normally `http://localhost:8080`.
+5. Open the address Eleventy prints in the terminal, normally `http://localhost:8080`.
 
-5. Stop the server with `Ctrl+C`.
+6. Stop the server with `Ctrl+C`.
 
 !!! warning "Do not open the source files directly"
     Blog post files contain only front matter and a body. The shared layout adds the head, navigation and footer at build time. Opening a source file in the browser, or serving the repository with Live Server, shows an unstyled fragment. Always preview through `npm start`.
