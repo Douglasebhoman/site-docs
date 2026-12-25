@@ -52,6 +52,8 @@ Eleventy 3.1.6 is installed by npm from `package.json`. You do not install it se
 | Work | `http://localhost:8080/work/` |
 | Services | `http://localhost:8080/services/` |
 | Audit | `http://localhost:8080/audit/` |
+| Book | `http://localhost:8080/book/` |
+| Privacy | `http://localhost:8080/privacy/` |
 | Blog index | `http://localhost:8080/blog/` |
 | Blog post | `http://localhost:8080/blog/posts/post-slug/` |
 | Sitemap | `http://localhost:8080/sitemap.xml` |
@@ -75,6 +77,6 @@ The script fails if a page contains a claim that no longer matches the verifiabl
 
 ## Notes
 
-- The MailerLite newsletter form and Giscus comments load from external domains and need an internet connection.
+- The EmailOctopus sign-up form on `/book/`, Giscus comments on blog posts and the Cloudflare Web Analytics beacon load from external domains and need an internet connection.
 - The documentation health check widget runs entirely in the browser and works offline.
 - Draft posts are excluded from production builds entirely. They render only under `npm start`. Remove `draft: true` to publish. Eleventy does not clear `_site/` between builds, so a page that was drafted, deleted or renamed after being published can survive in your local `_site/` and look live when it is not. See [Content Guide](content-guide.md#drafts).
