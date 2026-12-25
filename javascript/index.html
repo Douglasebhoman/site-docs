@@ -974,15 +974,16 @@
 
 <h1 id="javascript">JavaScript</h1>
 <p>All JavaScript on this site is vanilla: no frameworks, no external
-libraries. There are no separate <code>.js</code> files. Most interactions live in a
-<code>&lt;script&gt;</code> block before <code>&lt;/body&gt;</code> on the page they belong to. The
-documentation health check is the exception: it is rendered from
-<code>_includes/partials/health-check.njk</code>, which both the homepage and the
-audit page include.</p>
+libraries. Most interactions live in a <code>&lt;script&gt;</code> block before <code>&lt;/body&gt;</code> on
+the page they belong to. There are two exceptions. The documentation health
+check is rendered from <code>_includes/partials/health-check.njk</code>, which both the
+homepage and the audit page include. The scroll reveal is the one separate
+file, <code>assets/js/reveal.js</code>, which every page that uses <code>data-reveal</code> loads.</p>
 <h2 id="homepage-interactions">Homepage interactions</h2>
 <p>The interactions below live in the script block in <code>index.html</code>, listed in
-the order they appear, except the documentation health check, which comes
-from the shared include.</p>
+the order they appear, except the scroll reveal, which comes from
+<code>assets/js/reveal.js</code>, and the documentation health check, which comes from
+the shared include.</p>
 <h3 id="particle-network">Particle network</h3>
 <p>Renders an animated gold particle field on the hero section using the
 HTML5 Canvas API.</p>
@@ -1036,7 +1037,7 @@ HTML5 Canvas API.</p>
 </tr>
 <tr>
 <td>z-index</td>
-<td><code>9997</code>, below the command palette overlay (<code>9998</code>) and noise overlay (<code>9998</code>)</td>
+<td><code>9997</code>: below the noise overlay (<code>9998</code>), the custom cursor ring (<code>9998</code>) and the scroll progress bar (<code>9999</code>), and above the command palette overlay (<code>1000</code>)</td>
 </tr>
 <tr>
 <td>Particle size</td>
@@ -1145,8 +1146,10 @@ animate on a continuous sine-wave path.</p>
 </tbody>
 </table>
 <h3 id="scroll-reveal">Scroll reveal</h3>
-<p>Elements with the class <code>reveal</code> fade up into view as they enter the
-viewport.</p>
+<p>Elements marked <code>data-reveal</code> fade in and rise into view the first time
+they enter the viewport, once. The script is <code>assets/js/reveal.js</code>, shared by
+every page that uses it. It sets the hidden state itself, so there is no
+reveal CSS, and with JavaScript off nothing is hidden.</p>
 <table>
 <thead>
 <tr>
@@ -1156,30 +1159,41 @@ viewport.</p>
 </thead>
 <tbody>
 <tr>
-<td>Trigger class</td>
-<td><code>reveal</code></td>
-</tr>
-<tr>
-<td>Active class</td>
-<td><code>visible</code></td>
-</tr>
-<tr>
-<td>Mechanism</td>
-<td><code>IntersectionObserver</code>, threshold <code>0.1</code>, rootMargin <code>-40px</code></td>
+<td>Trigger attribute</td>
+<td><code>data-reveal</code></td>
 </tr>
 <tr>
 <td>Delay variants</td>
-<td><code>reveal-d1</code>, <code>reveal-d2</code>, <code>reveal-d3</code> (CSS animation delays)</td>
+<td><code>data-reveal="1"</code>, <code>"2"</code> and <code>"3"</code> delay the element by 100, 200 and 300ms. Any other value, or none, means no delay</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td>Opacity and a 16px rise, 400ms, <code>ease-out</code>, set as inline styles</td>
+</tr>
+<tr>
+<td>Mechanism</td>
+<td><code>IntersectionObserver</code>, threshold <code>0.08</code>, rootMargin <code>0px 0px -32px 0px</code></td>
+</tr>
+<tr>
+<td>Not hidden</td>
+<td>With JavaScript off, without <code>IntersectionObserver</code>, when the reader prefers reduced motion, or when the element is already on screen at load</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Fires a <code>reveal</code> event on each element the first time it comes into view, animated or not</td>
 </tr>
 <tr>
 <td>Unobserves</td>
-<td>Yes. Each element is unobserved after it becomes visible</td>
+<td>Yes. Each element is unobserved after it first comes into view</td>
 </tr>
 </tbody>
 </table>
+<p>Do not use a <code>reveal</code> class. The site once hid <code>.reveal</code> in <code>styles.css</code>,
+and a browser holding that old stylesheet would hide the element for good.</p>
 <h3 id="animated-counters">Animated counters</h3>
-<p>Stat numbers count up from zero when they enter the viewport. Triggered
-by the scroll reveal <code>IntersectionObserver</code>.</p>
+<p>Stat numbers count up from zero when they enter the viewport. Each
+<code>data-reveal</code> block listens for its <code>reveal</code> event from
+<code>assets/js/reveal.js</code>, then animates every <code>data-count</code> element inside it.</p>
 <table>
 <thead>
 <tr>
@@ -1226,7 +1240,7 @@ by the scroll reveal <code>IntersectionObserver</code>.</p>
 </tr>
 <tr>
 <td>Snippets</td>
-<td>Three: docs strategy, audit dimensions, deliverables</td>
+<td>Three, in the <code>twSnippets</code> array: docs strategy, audit scope, what ships</td>
 </tr>
 <tr>
 <td>Typing speed</td>
@@ -1359,8 +1373,8 @@ averaged independently and displayed as health bars.</p>
 </tbody>
 </table>
 <h3 id="command-palette">Command palette</h3>
-<p>Opens with <code>⌘K</code> on Mac or <code>Ctrl+K</code> on Windows. Searches portfolio
-pieces and navigation destinations.</p>
+<p>A panel of shortcuts on the homepage only. It is a fixed list in the
+<code>cmdItems</code> array, not a search of the site's content.</p>
 <table>
 <thead>
 <tr>
@@ -1370,23 +1384,123 @@ pieces and navigation destinations.</p>
 </thead>
 <tbody>
 <tr>
-<td>Trigger</td>
-<td><code>⌘K</code> / <code>Ctrl+K</code> or the search button in the nav</td>
+<td>Open</td>
+<td><code>Ctrl+K</code> or <code>⌘K</code> at any width, or the <strong>Search</strong> button in the nav. The button shows only at 1080px and wider, because the homepage hides it with the rest of the inline nav at 1079px and below</td>
+</tr>
+<tr>
+<td>Toggle</td>
+<td><code>Ctrl+K</code> or <code>⌘K</code> while the panel is open closes it</td>
 </tr>
 <tr>
 <td>Close</td>
-<td><code>Escape</code> or clicking outside the panel</td>
+<td><code>Escape</code>, a click outside the panel, or choosing an item</td>
 </tr>
 <tr>
 <td>Items</td>
-<td>Six: audit booking, health check, four portfolio pieces, email</td>
+<td>Eleven, in the <code>cmdItems</code> array. See the table below</td>
 </tr>
 <tr>
 <td>Filter</td>
-<td>Live text match on label and description</td>
+<td>Each word of the query is matched separately against the item's label and description together. Every word must appear, in any order, ignoring case. No match shows "No results"</td>
+</tr>
+<tr>
+<td>Highlight</td>
+<td>The first result is highlighted when the list renders. <code>Up</code> and <code>Down</code> move the highlight and wrap from the last item to the first and back</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Opens the highlighted item and closes the panel</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Focus moves to the input on open. <code>Tab</code> and focus outside the panel return focus to the input. On close, focus returns to the element that opened the panel</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>WAI-ARIA combobox pattern: the input has <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-controls="cmdResults"</code> and <code>aria-activedescendant</code>. The results have <code>role="listbox"</code>, and each item <code>role="option"</code> with <code>aria-selected</code></td>
+</tr>
+<tr>
+<td>z-index</td>
+<td>Overlay <code>1000</code>, above the nav (<code>100</code>)</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Items:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Opens</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Book the Documentation Audit</td>
+<td>Calendly booking link</td>
+<td>New tab</td>
+</tr>
+<tr>
+<td>Run the health check</td>
+<td>Scrolls to <code>#health-check</code> on the homepage</td>
+<td>Same page</td>
+</tr>
+<tr>
+<td>View services</td>
+<td><code>/services/</code></td>
+<td>Same tab</td>
+</tr>
+<tr>
+<td>View the audit page</td>
+<td><code>/audit/</code></td>
+<td>Same tab</td>
+</tr>
+<tr>
+<td>View selected work</td>
+<td><code>/work/</code></td>
+<td>Same tab</td>
+</tr>
+<tr>
+<td>View MkDocs guide</td>
+<td><code>/mkdocs-for-technical-writers/</code></td>
+<td>New tab</td>
+</tr>
+<tr>
+<td>View OpenWeather API docs</td>
+<td><code>/openweather-docs/</code></td>
+<td>New tab</td>
+</tr>
+<tr>
+<td>Read Git and GitHub for Technical Writers</td>
+<td><code>/git-github-for-technical-writers-series/</code></td>
+<td>Same tab</td>
+</tr>
+<tr>
+<td>Read the blog</td>
+<td><code>/blog/</code></td>
+<td>New tab</td>
+</tr>
+<tr>
+<td>Read the free book</td>
+<td><code>/book/</code></td>
+<td>Same tab</td>
+</tr>
+<tr>
+<td>Send an email</td>
+<td><code>mailto:douglas@douglasebhoman.com</code></td>
+<td>The mail client, through <code>window.open</code></td>
+</tr>
+</tbody>
+</table>
+<p>An item opens in a new tab when its <code>action</code> calls <code>window.open</code>, and in the
+same tab when it sets <code>window.location.href</code>. This depends on each item, not
+on whether the link is on this site: the MkDocs guide, the OpenWeather docs
+and the blog are on this domain but open in a new tab.</p>
+<p><strong>To add an item:</strong> add an object to <code>cmdItems</code> with a <code>label</code>, a <code>desc</code> and
+an <code>action</code> function. The filter searches <code>label</code> and <code>desc</code>, so put the
+words a reader would type in one of them. Use <code>window.location.href</code> to open
+in the same tab, or <code>window.open</code> for a new tab. Then add a row to the table
+above.</p>
 <h3 id="hamburger-navigation">Hamburger navigation</h3>
 <p>Controls the mobile nav menu on all pages.</p>
 <table>
@@ -1525,7 +1639,7 @@ default browser scroll with a custom eased animation.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 10, 2026 22:57:02 UTC">October 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:40:05 UTC">December 25, 2026</span>
   </span>
 
     

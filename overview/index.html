@@ -428,6 +428,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#analytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#documentation-health-check-widget" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -816,6 +827,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#analytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#documentation-health-check-widget" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -913,7 +935,7 @@
 <tr>
 <td><code>/</code></td>
 <td>Homepage</td>
-<td>Hero, health check widget, selected work, writing samples, documentation audit service, recommendation, contact, newsletter</td>
+<td>Hero, impact metrics, about, health check widget, selected work, writing samples, documentation audit service, process steps, social proof, final CTA, footer. The only page with the command palette</td>
 </tr>
 <tr>
 <td><code>/work/</code></td>
@@ -931,9 +953,19 @@
 <td>Standalone audit booking page</td>
 </tr>
 <tr>
+<td><code>/book/</code></td>
+<td>Book</td>
+<td>Free book landing page with the EmailOctopus sign-up form. Its source is <code>book-landing/index.html</code>, which sets its own permalink, because the build ignores <code>book/</code></td>
+</tr>
+<tr>
+<td><code>/privacy/</code></td>
+<td>Privacy</td>
+<td>Privacy notice for the site and the book page. Linked from the book page's sign-up form and from the footer</td>
+</tr>
+<tr>
 <td><code>/blog/</code></td>
 <td>Blog index</td>
-<td>Systems Over Sentences series: featured post, series navigation, article grid, newsletter. Generated from the posts collection</td>
+<td>Systems Over Sentences series: featured post, series navigation, article grid, and a block that links to the free book. Generated from the posts collection</td>
 </tr>
 <tr>
 <td><code>/blog/posts/&lt;slug&gt;/</code></td>
@@ -991,8 +1023,12 @@
 <td>Written by hand in <code>sitemap.njk</code></td>
 </tr>
 <tr>
-<td>Footer on top-level pages</td>
-<td>Written by hand in each page</td>
+<td>Footer on the homepage, work, services, audit, blog index, privacy and book pages</td>
+<td>Written once in <code>_includes/partials/site-footer.njk</code>, which each of these pages includes</td>
+</tr>
+<tr>
+<td>Footer on blog posts</td>
+<td>Written once in <code>_includes/layouts/post.html</code></td>
 </tr>
 </tbody>
 </table>
@@ -1008,7 +1044,11 @@
 <tbody>
 <tr>
 <td>Generator</td>
-<td><code>@11ty/eleventy</code> 3.1.6, the only npm dependency</td>
+<td><code>@11ty/eleventy</code> 3.1.6</td>
+</tr>
+<tr>
+<td>Other devDependencies</td>
+<td><code>gray-matter</code> 4.0.3 and <code>htmlparser2</code> 7.2.0. No tracked file in the repository imports either</td>
 </tr>
 <tr>
 <td>Runtime</td>
@@ -1031,7 +1071,7 @@
 <tbody>
 <tr>
 <td>Provider</td>
-<td>Google Fonts</td>
+<td>Self-hosted. The files come from Google Fonts, under the SIL Open Font License 1.1</td>
 </tr>
 <tr>
 <td>Families</td>
@@ -1039,7 +1079,7 @@
 </tr>
 <tr>
 <td>Loading method</td>
-<td>CDN link in <code>&lt;head&gt;</code> on every page</td>
+<td><code>assets/fonts/fonts.css</code>, linked in <code>&lt;head&gt;</code> on every page. The WOFF2 files are in <code>assets/fonts/</code>. No page requests Google Fonts</td>
 </tr>
 </tbody>
 </table>
@@ -1054,19 +1094,11 @@
 <tbody>
 <tr>
 <td>Provider</td>
-<td>MailerLite</td>
-</tr>
-<tr>
-<td>Account ID</td>
-<td><code>2241731</code></td>
-</tr>
-<tr>
-<td>Form ID</td>
-<td><code>8iCjwu</code></td>
+<td>EmailOctopus</td>
 </tr>
 <tr>
 <td>Placement</td>
-<td>Homepage contact section, blog index, all blog post pages</td>
+<td>The sign-up form on <code>/book/</code> only. The blog index and every blog post have a block that links to <code>/book/</code> instead of a form</td>
 </tr>
 </tbody>
 </table>
@@ -1124,7 +1156,46 @@
 </tr>
 <tr>
 <td>Placement</td>
-<td>Navigation and booking buttons on the homepage, work, services, audit and blog index pages, the embed on the audit page, and every blog post through the shared layout</td>
+<td>Navigation and booking buttons on the homepage, work, services, audit, blog index and book pages, the shared footer, the health check, and every blog post through the shared layout. No page embeds Calendly: every instance is a link</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analytics">Analytics</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td>Cloudflare Web Analytics</td>
+</tr>
+<tr>
+<td>Loading method</td>
+<td>A <code>&lt;script type="module"&gt;</code> snippet that loads <code>beacon.min.js</code> from <code>static.cloudflareinsights.com</code>, placed immediately before <code>&lt;/head&gt;</code></td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Homepage, work, services, audit, blog index, privacy and 404 pages, and every blog post through <code>_includes/layouts/post.html</code></td>
+</tr>
+<tr>
+<td>Not on</td>
+<td><code>/book/</code>. <code>book-landing/index.html</code> has no snippet, and the privacy notice says the book page is not counted</td>
+</tr>
+<tr>
+<td>Cookies</td>
+<td>None. The privacy notice states that it sets no cookies and stores nothing in the browser</td>
+</tr>
+<tr>
+<td>Cloudflare proxy</td>
+<td>Not needed. The snippet loads directly from Cloudflare, so the proxy stays off. See <a href="#deployment">Deployment</a></td>
+</tr>
+<tr>
+<td>Privacy notice</td>
+<td><code>privacy/index.html</code>, under "What this website counts" and in the Cloudflare processor entry. Change both if the analytics change</td>
 </tr>
 </tbody>
 </table>
@@ -1159,12 +1230,12 @@
 </tr>
 <tr>
 <td>Placement</td>
-<td>Homepage</td>
+<td>Homepage and audit page, both through <code>_includes/partials/health-check.njk</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="deployment">Deployment</h2>
-<p>Every push to <code>main</code> runs the <strong>Build and Deploy to GitHub Pages</strong> workflow. It installs dependencies, builds the site with Eleventy, and publishes the <code>_site</code> output to GitHub Pages. Changes are usually live within a few minutes. See <a href="../deployment/">Deployment</a> for verification, troubleshooting and rollback.</p>
+<p>Every push to <code>main</code> runs the <strong>Build and Deploy to GitHub Pages</strong> workflow. It installs dependencies, runs the drift check, builds the site with Eleventy, and publishes the <code>_site</code> output to GitHub Pages. Changes are usually live within a few minutes. See <a href="../deployment/">Deployment</a> for verification, troubleshooting and rollback.</p>
 <table>
 <thead>
 <tr>
@@ -1208,7 +1279,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 2, 2026 18:53:15 UTC">October 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:40:05 UTC">December 25, 2026</span>
   </span>
 
     

@@ -1104,7 +1104,7 @@ updating and follow the steps in order.</p>
 For JavaScript interactions, see <a href="../javascript/">JavaScript</a>.</p>
 <hr />
 <h2 id="adding-a-blog-post">Adding a blog post</h2>
-<p>A post is one file: <code>blog/posts/&lt;slug&gt;/index.html</code>. It contains front matter and the body HTML only. The shared layout, <code>_includes/layouts/post.html</code>, adds the head, navigation, hero, series navigation, comments, newsletter and footer at build time. Do not paste a page shell into a post.</p>
+<p>A post is one file: <code>blog/posts/&lt;slug&gt;/index.html</code>. It contains front matter and the body HTML only. The shared layout, <code>_includes/layouts/post.html</code>, adds the head, navigation, hero, series navigation, comments, the block that links to the free book, and the footer at build time. Do not paste a page shell into a post.</p>
 <p>Publishing a post updates the blog index, the work page's "Latest writing" strip, the neighbouring posts' previous and next links, and the sitemap. You do not edit any of them.</p>
 <h3 id="1-create-the-folder-and-file">1. Create the folder and file</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>blog/
@@ -1263,20 +1263,12 @@ For JavaScript interactions, see <a href="../javascript/">JavaScript</a>.</p>
 <td>See <a href="#drafts">Drafts</a></td>
 </tr>
 <tr>
-<td><code>newsletterShowLabel</code></td>
-<td><code>true</code> shows the "Stay current" label above the newsletter block</td>
-</tr>
-<tr>
 <td><code>newsletterTitleTag</code></td>
-<td>The HTML tag for the newsletter heading. Without it, the heading is a <code>p</code></td>
+<td>The HTML tag for the heading of the book block near the end of the post. Without it, the heading is a <code>p</code></td>
 </tr>
 <tr>
 <td><code>newsletterBtnClass</code></td>
-<td>The class of the newsletter block's booking button. Without it, the class is <code>btn-ghost-light</code></td>
-</tr>
-<tr>
-<td><code>newsletterNoTarget</code></td>
-<td><code>true</code> opens the booking link in the same tab</td>
+<td>The class of the book block's <strong>Read it</strong> button, which links to <code>/book/</code>. Without it, the class is <code>btn-ghost-light</code></td>
 </tr>
 </tbody>
 </table>
@@ -1305,51 +1297,33 @@ For JavaScript interactions, see <a href="../javascript/">JavaScript</a>.</p>
 <p>The work page lives at <code>work/index.html</code>.</p>
 <h3 id="adding-a-portfolio-card">Adding a portfolio card</h3>
 <p>Each card follows this structure:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/your-portfolio-piece/"</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-card reveal reveal-d1"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-banner"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-banner-img"</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>      <span class="na">src</span><span class="o">=</span><span class="s">"../assets/images/your-card-image.png"</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>      <span class="na">alt</span><span class="o">=</span><span class="s">"Alt text"</span> <span class="p">/&gt;</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-banner-tag"</span><span class="p">&gt;</span>Category<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-body"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-num"</span><span class="p">&gt;</span>0?<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-tags"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-tag"</span><span class="p">&gt;</span>Tag One<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-tag"</span><span class="p">&gt;</span>Tag Two<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ctitle"</span><span class="p">&gt;</span>Portfolio Piece Title<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ba"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ba-block before"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ba-label"</span><span class="p">&gt;</span>The problem<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ba-text"</span><span class="p">&gt;</span>One sentence describing the problem.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ba-block"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ba-label after"</span><span class="p">&gt;</span>What I built<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-ba-text"</span><span class="p">&gt;</span>One sentence describing what you built.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-outcome"</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Result:<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> One sentence outcome.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-foot"</span><span class="p">&gt;</span>
-<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-link"</span><span class="p">&gt;</span>Read the documentation<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-arrow"</span><span class="p">&gt;</span>→<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://douglasebhoman.com/your-portfolio-piece/"</span> <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span> <span class="na">rel</span><span class="o">=</span><span class="s">"noopener noreferrer"</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card"</span> <span class="na">data-tags</span><span class="o">=</span><span class="s">"guide"</span> <span class="na">data-reveal</span><span class="p">&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-image"</span><span class="p">&gt;&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"../assets/images/your-card-image.png"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Alt text"</span> <span class="na">loading</span><span class="o">=</span><span class="s">"lazy"</span> <span class="na">width</span><span class="o">=</span><span class="s">"800"</span> <span class="na">height</span><span class="o">=</span><span class="s">"420"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-body"</span><span class="p">&gt;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-meta"</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-num"</span><span class="p">&gt;</span>0?<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-type"</span><span class="p">&gt;</span>Category<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="p">&lt;</span><span class="nt">h2</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-title"</span><span class="p">&gt;</span>Portfolio Piece Title<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-desc"</span><span class="p">&gt;</span>Two or three sentences describing the piece.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-footer"</span><span class="p">&gt;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-tags"</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>Tag One<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>Tag Two<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"work-full-card-arrow"</span><span class="p">&gt;</span><span class="ni">&amp;rarr;</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Rules:
-- Increment <code>work-num</code> sequentially
-- Use <code>reveal-d1</code> and <code>reveal-d2</code> alternately for staggered animation
+- Increment <code>work-full-card-num</code> sequentially
+- Alternate <code>data-reveal</code> and <code>data-reveal="1"</code>, so the right-hand card of each row follows its neighbour by 100ms
+- Set <code>data-tags</code> to one or more of the filter values in the filter bar: <code>docs-as-code</code>, <code>api</code>, <code>guide</code>, <code>architecture</code>
 - Add the card image to <code>assets/images/</code> before pushing
 - If the piece has its own URL, follow <a href="../publishing-checklist/#add-or-remove-a-portfolio-piece">Publishing Checklist: Add or remove a portfolio piece</a></p>
 <h3 id="removing-a-portfolio-card">Removing a portfolio card</h3>
 <p>Removing a card requires four steps beyond deleting the block:</p>
 <ol>
-<li><strong>Resequence the work numbers</strong>: update every <code>work-num</code> value so
-   the sequence is unbroken. If you remove card 03, cards 04, 05, and 06
-   become 03, 04, and 05.</li>
-<li><strong>Rebalance the reveal delay classes</strong>: check that <code>reveal-d1</code> and
-   <code>reveal-d2</code> still alternate correctly across the remaining cards.</li>
+<li><strong>Resequence the work numbers</strong>: update every <code>work-full-card-num</code>
+   value so the sequence is unbroken. If you remove card 03, cards 04, 05,
+   and 06 become 03, 04, and 05.</li>
+<li><strong>Rebalance the reveal delays</strong>: check that <code>data-reveal</code> and
+   <code>data-reveal="1"</code> still alternate correctly across the remaining cards.</li>
 <li><strong>Check the homepage</strong>: if the removed piece appeared in the selected
    work grid on <code>index.html</code>, replace it with another piece or remove
    the card from that grid too.</li>
@@ -1360,9 +1334,8 @@ For JavaScript interactions, see <a href="../javascript/">JavaScript</a>.</p>
 <p>The services page lives at <code>services/index.html</code>.</p>
 <p>The page documents the Documentation Audit service. If the pricing,
 deliverables, or FAQ change, edit the relevant section directly in
-<code>services/index.html</code>. All written content is hardcoded HTML. The one
-dynamic component is the Calendly booking embed. It loads from an
-external script and renders the booking widget at runtime.</p>
+<code>services/index.html</code>. All written content is hardcoded HTML. The
+booking buttons are plain links to Calendly. There is no Calendly embed.</p>
 <p>If the Calendly booking link changes, follow <a href="../publishing-checklist/#change-the-booking-link">Publishing Checklist: Change the booking link</a>.</p>
 <hr />
 <h2 id="updating-the-homepage">Updating the homepage</h2>
@@ -1375,8 +1348,11 @@ and the availability status. For all other homepage JavaScript behaviour,
 see <a href="../javascript/">JavaScript</a>.</p>
 <h3 id="updating-the-selected-work-grid">Updating the selected work grid</h3>
 <p>The homepage displays four selected work cards. To swap a card, find the
-relevant <code>.work-card</code> block in <code>index.html</code> and replace its content.
-Follow the same card structure as the work page above.</p>
+relevant <code>.work-card</code> block in <code>index.html</code> and replace its content. The
+homepage cards have their own structure (<code>work-banner</code>, <code>work-num</code>,
+<code>work-tags</code>, <code>work-ba</code>, <code>work-outcome</code>), not the work page's
+<code>work-full-card</code>, so copy an existing homepage card. They alternate
+<code>data-reveal="1"</code> and <code>data-reveal="2"</code>.</p>
 <h3 id="updating-the-social-proof-carousel">Updating the social proof carousel</h3>
 <p>The carousel in the hero side panel has three items. To update an item,
 find the <code>.side-carousel-item</code> block and edit the text directly. To add
@@ -1393,25 +1369,37 @@ directly. Each string supports <code>\n</code> for line breaks.</p>
 <h3 id="updating-availability-status">Updating availability status</h3>
 <p>The availability indicator appears in two places on the homepage:</p>
 <ul>
-<li>Hero badge: <code>&lt;div class="hero-badge"&gt;</code></li>
-<li>Footer: <code>&lt;div class="f-avail"&gt;</code></li>
+<li>Hero badge: <code>&lt;div class="hero-badge"&gt;</code> in <code>index.html</code></li>
+<li>Footer: <code>&lt;div class="f-avail"&gt;</code> in <code>_includes/partials/site-footer.njk</code></li>
 </ul>
-<p>Update both when availability changes.</p>
+<p>Update both when availability changes. The footer change reaches every page
+that includes the partial.</p>
 <hr />
 <h2 id="updating-the-footer">Updating the footer</h2>
-<p>Blog post footers come from the shared layout, <code>_includes/layouts/post.html</code>. A change there reaches every post at the next build, so posts are not in the list below.</p>
-<p>The footer on every other page is hard-coded in that page. It is not a shared component. If the footer content changes (navigation links, contact details, copyright year or tagline), apply the change to each of these files by hand:</p>
-<ul>
-<li><code>index.html</code></li>
-<li><code>work/index.html</code></li>
-<li><code>services/index.html</code></li>
-<li><code>audit/index.html</code></li>
-<li><code>blog/index.html</code></li>
-<li><code>_includes/layouts/post.html</code>, for blog posts</li>
-</ul>
+<p>The site has two footers.</p>
+<table>
+<thead>
+<tr>
+<th>Footer</th>
+<th>Source</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site footer</td>
+<td><code>_includes/partials/site-footer.njk</code></td>
+<td>The homepage, work, services, audit, blog index, privacy and book pages, each through <code>{% include "partials/site-footer.njk" %}</code></td>
+</tr>
+<tr>
+<td>Post footer</td>
+<td><code>_includes/layouts/post.html</code></td>
+<td>Every blog post</td>
+</tr>
+</tbody>
+</table>
 <p><code>404.html</code> has no footer.</p>
-<p>Use VS Code's global find and replace (<code>⌘⇧H</code> on Mac, <code>Ctrl+Shift+H</code> on
-Windows) to apply footer changes across all files simultaneously.</p>
+<p>To change the navigation links, contact details, copyright year, tagline or availability line on the seven main pages, edit <code>site-footer.njk</code> once. Its styles are the <code>.f-</code> rules in <code>styles.css</code>. To change the post footer, edit <code>post.html</code>. If a change applies to both, for example the copyright year, edit both files.</p>
 
 
 
@@ -1432,7 +1420,7 @@ Windows) to apply footer changes across all files simultaneously.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 17, 2026 18:14:10 UTC">October 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:40:05 UTC">December 25, 2026</span>
   </span>
 
     

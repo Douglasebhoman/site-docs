@@ -839,7 +839,9 @@
 <li>[ ] Create the page.</li>
 <li>[ ] Add its URL and date to the hand-written entries in <code>sitemap.njk</code>.</li>
 <li>[ ] Add Open Graph tags and a share image. See <code>scripts/og/README.md</code>.</li>
-<li>[ ] Add it to the navigation and footer on every top-level page, if it belongs there.</li>
+<li>[ ] Add the Cloudflare Web Analytics snippet immediately before <code>&lt;/head&gt;</code>, copied from an existing page such as <code>services/index.html</code>, unless the page must not be counted. If what is counted changes, update "What this website counts" in <code>privacy/index.html</code> and its "Last updated" date.</li>
+<li>[ ] If it belongs in the footer, add it to <code>_includes/partials/site-footer.njk</code>. If it belongs in the navigation, add it to the nav on every top-level page.</li>
+<li>[ ] If it should be in the homepage command palette, add an item to <code>cmdItems</code> in <code>index.html</code>. See <a href="../javascript/#command-palette">JavaScript: Command palette</a>.</li>
 </ul>
 <h2 id="remove-or-rename-a-page">Remove or rename a page</h2>
 <ul>
@@ -849,32 +851,32 @@
 <h2 id="add-or-remove-a-portfolio-piece">Add or remove a portfolio piece</h2>
 <ul>
 <li>[ ] Edit the card in <code>work/index.html</code>. See <a href="../content-guide/#updating-the-work-page">Content Guide: Updating the work page</a>.</li>
-<li>[ ] Resequence every <code>work-num</code> and rebalance <code>reveal-d1</code> and <code>reveal-d2</code>.</li>
-<li>[ ] Update the piece count wherever it appears: the work page hero headline and stat, the work page meta, Open Graph and Twitter descriptions, the homepage hero stat, the homepage "Facts" metric card, and the "All six portfolio pieces" line in the homepage social proof section.</li>
+<li>[ ] Resequence every <code>work-full-card-num</code> and rebalance <code>data-reveal</code> and <code>data-reveal="1"</code>.</li>
+<li>[ ] Update the piece count wherever it appears: the work page hero headline and stat, the work page meta, Open Graph and Twitter descriptions, the homepage hero stat, the homepage "Facts" metric card, the "All six portfolio pieces" line in the homepage social proof section, and the "Six live projects" description of the <strong>View selected work</strong> item in <code>cmdItems</code> in <code>index.html</code>.</li>
 <li>[ ] Update the homepage selected work grid, if the piece appears there.</li>
 <li>[ ] Add or remove its entry in <code>sitemap.njk</code>, if it has its own URL on <code>douglasebhoman.com</code>.</li>
 </ul>
 <h2 id="change-the-audit-price-or-packages">Change the audit price or packages</h2>
-<p>Buttons do not show a price. The price appears on the price blocks, in statistics and in page descriptions. Most pages write it as <code>&amp;euro;300</code>, and the audit page descriptions write it as <code>€300</code>, so search for both.</p>
+<p>Buttons do not show a price. The price, currently €1,500, appears on the price blocks, in statistics and in page descriptions. Most pages write it as <code>&amp;euro;1,500</code>, and the audit page descriptions write it as <code>€1,500</code>, so search for both.</p>
 <ul>
-<li>[ ] Find every instance: <code>grep -rnE "(&amp;euro;|€)300" --include="*.html" .</code></li>
-<li>[ ] <code>index.html</code>: hero stat, the "Facts" metric note, both audit price cards, the social proof figure, meta description and <code>og:description</code>.</li>
-<li>[ ] <code>services/index.html</code>: hero statistic, hero card, price block, FAQ, meta description.</li>
-<li>[ ] <code>audit/index.html</code>: price block, meta and share descriptions.</li>
+<li>[ ] Find every instance: <code>grep -rnE "(&amp;euro;|€)1,500" --include="*.html" --include="*.njk" .</code> Today this finds 18.</li>
+<li>[ ] <code>index.html</code>: hero stat, the "Facts" metric note, the audit price, the social proof figure, the final CTA price, meta description and <code>og:description</code>.</li>
+<li>[ ] <code>services/index.html</code>: hero statistic, hero card, price block, the FAQ question and answer, meta description.</li>
+<li>[ ] <code>audit/index.html</code>: price block, meta description, <code>og:description</code> and <code>twitter:description</code>.</li>
 <li>[ ] <code>work/index.html</code>: the line above the audit button.</li>
-<li>[ ] The platform note beneath each price card, if the Upwork packages changed.</li>
+<li>[ ] If the scope or delivery time changes, check the audit copy in <code>_includes/partials/health-check.njk</code> and the second and third typewriter snippets in <code>twSnippets</code> in <code>index.html</code>.</li>
 <li>[ ] Update LinkedIn (Experience entry and Featured description) to match.</li>
 </ul>
 <h2 id="change-availability">Change availability</h2>
 <ul>
 <li>[ ] <code>index.html</code> hero badge (<code>.hero-badge</code>).</li>
-<li>[ ] The footer availability line (<code>.f-avail</code>) in <code>index.html</code>, <code>work/index.html</code>, <code>services/index.html</code>, <code>audit/index.html</code> and <code>blog/index.html</code>.</li>
+<li>[ ] The footer availability line (<code>.f-avail</code>) in <code>_includes/partials/site-footer.njk</code>. This one file covers every page that has the site footer.</li>
 <li>[ ] "Limited availability" notes in both audit sections of <code>index.html</code>.</li>
 </ul>
 <h2 id="change-the-booking-link">Change the booking link</h2>
 <ul>
 <li>[ ] Find every instance: <code>grep -rn "calendly.com/douglas-douglasebhoman" --include="*.html" .</code></li>
-<li>[ ] Update each one, including the embed on <code>audit/index.html</code> and the button in <code>_includes/layouts/post.html</code>.</li>
+<li>[ ] Update each one, including <code>_includes/partials/site-footer.njk</code>, <code>_includes/partials/health-check.njk</code>, the nav button in <code>_includes/layouts/post.html</code> and the <strong>Book the Documentation Audit</strong> item in <code>cmdItems</code> in <code>index.html</code>. Add <code>--include="*.njk"</code> to the search to find the partials.</li>
 </ul>
 <h2 id="add-a-new-claim-about-experience-clients-or-results">Add a new claim about experience, clients or results</h2>
 <ul>
@@ -906,7 +908,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 15, 2026 18:40:18 UTC">October 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:40:05 UTC">December 25, 2026</span>
   </span>
 
     

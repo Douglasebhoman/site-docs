@@ -510,6 +510,50 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#_includespartialssite-footernjk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _includes/partials/site-footer.njk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assetsjsrevealjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        assets/js/reveal.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#book-landingindexhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        book-landing/index.html
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacyindexhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/index.html
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cname" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1009,6 +1053,50 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#_includespartialssite-footernjk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _includes/partials/site-footer.njk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assetsjsrevealjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        assets/js/reveal.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#book-landingindexhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        book-landing/index.html
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacyindexhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/index.html
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cname" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1159,7 +1247,7 @@
 </tr>
 <tr>
 <td>JavaScript interactions</td>
-<td><code>&lt;script&gt;</code> block before <code>&lt;/body&gt;</code> of each page</td>
+<td><code>&lt;script&gt;</code> block before <code>&lt;/body&gt;</code> of each page, except the scroll reveal, which every page that uses it loads from <code>assets/js/reveal.js</code></td>
 </tr>
 <tr>
 <td>No per-page CSS files</td>
@@ -1167,7 +1255,7 @@
 </tr>
 <tr>
 <td>No external JS libraries</td>
-<td>All interactions are vanilla JavaScript</td>
+<td>All interactions are vanilla JavaScript. The only third-party scripts are the Cloudflare Web Analytics beacon, Giscus on blog posts and the EmailOctopus form on <code>/book/</code></td>
 </tr>
 </tbody>
 </table>
@@ -1179,45 +1267,58 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   └── workflows/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│       └── deploy.yml           Builds the site with Eleventy and deploys it to GitHub Pages
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── _includes/
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   └── layouts/
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│       └── post.html            Shared layout for every blog post
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── assets/
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── files/                   Downloadable files, such as the CV
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   └── images/                  Images, card images and share images
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── audit/
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   └── index.html
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── blog/
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── index.html               Blog index, generated from the posts collection
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   └── posts/
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│       └── &lt;slug&gt;/
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│           └── index.html       One folder per post: front matter and body only
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── scripts/
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   ├── drift-check.sh           Fails on outdated or unverifiable claims
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   └── og/                      Share card sources, never published
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>├── services/
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   └── index.html
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>├── work/
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│   └── index.html
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>├── .gitignore
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>├── .nojekyll
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>├── 404.html
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>├── CNAME
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>├── eleventy.config.js
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>├── index.html
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>├── package.json
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── package-lock.json
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>├── README.md
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>├── robots.txt
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>├── sitemap.njk
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>└── styles.css
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── layouts/
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   │   └── post.html            Shared layout for every blog post
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── partials/
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│       ├── health-check.njk     The health check, included by the homepage and the audit page
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│       ├── post-jsonld.njk      Structured data for each blog post
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│       └── site-footer.njk      The footer shared by seven pages
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── assets/
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   ├── files/                   Downloadable files, such as the CV
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── fonts/                   Self-hosted WOFF2 fonts and fonts.css
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── images/                  Images, card images and share images
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   └── js/
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│       └── reveal.js            The scroll reveal, shared by every page that uses data-reveal
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── audit/
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   └── index.html
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>├── blog/
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   ├── index.html               Blog index, generated from the posts collection
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   └── posts/
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│       └── &lt;slug&gt;/
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│           └── index.html       One folder per post: front matter and body only
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>├── book-landing/
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│   └── index.html               The free book page, published at /book/
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>├── privacy/
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>│   └── index.html               The privacy notice
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>├── scripts/
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│   ├── drift-check.sh           Fails on outdated or unverifiable claims
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>│   └── og/                      Share card sources, never published
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── services/
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>│   └── index.html
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>├── work/
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>│   └── index.html
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>├── .gitignore
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>├── .nojekyll
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>├── 404.html
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>├── CNAME
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>├── eleventy.config.js
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>├── index.html
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>├── package.json
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>├── package-lock.json
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>├── README.md
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>├── robots.txt
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>├── sitemap.njk
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>└── styles.css
 </code></pre></div>
 <p>The documentation you are reading lives in the separate <a href="https://github.com/Douglasebhoman/site-docs">site-docs</a> repository. See <a href="../maintaining-these-docs/">Maintaining These Docs</a>.</p>
 <h2 id="key-files">Key files</h2>
 <h3 id="indexhtml">index.html</h3>
-<p>The homepage. Contains all homepage sections inline: hero, gold strip,
-impact metrics, about, health check widget, selected work, writing samples,
-documentation audit, process steps, social proof, final CTA, and footer.
-The most JavaScript-heavy page on the site. See <a href="../javascript/">JavaScript</a>
+<p>The homepage. Contains the homepage sections inline: hero, gold strip,
+impact metrics, about, selected work, writing samples, documentation audit,
+process steps, social proof and final CTA. The health check comes from
+<code>_includes/partials/health-check.njk</code> and the footer from
+<code>_includes/partials/site-footer.njk</code>. It is the only page with the command
+palette, and the most JavaScript-heavy page on the site. See <a href="../javascript/">JavaScript</a>
 for full interaction documentation.</p>
 <h3 id="stylescss">styles.css</h3>
 <p>The global stylesheet shared across every page. Contains brand tokens,
@@ -1225,7 +1326,7 @@ layout rules, navigation, footer, and shared component styles. The rule
 is simple: if a style applies to more than one page, it belongs here.
 If it applies to one page only, it belongs in that page's <code>&lt;style&gt;</code> block.</p>
 <h3 id="eleventyconfigjs">eleventy.config.js</h3>
-<p>The Eleventy configuration. It lists the files copied to the build unchanged (<code>assets/</code>, <code>CNAME</code>, <code>.nojekyll</code>, <code>robots.txt</code>, <code>styles.css</code>, <code>404.html</code>, and any <code>.ico</code>, <code>.png</code> or <code>.webmanifest</code> file in the root), excludes <code>node_modules/</code>, <code>_site/</code>, <code>README.md</code> and <code>scripts/</code> from the build, and defines two collections:</p>
+<p>The Eleventy configuration. It lists the files copied to the build unchanged (<code>assets/</code>, <code>CNAME</code>, <code>.nojekyll</code>, <code>robots.txt</code>, <code>styles.css</code>, and any <code>.ico</code>, <code>.png</code> or <code>.webmanifest</code> file in the root), excludes <code>node_modules/</code>, <code>_site/</code>, <code>README.md</code>, <code>CLAUDE.md</code>, <code>scripts/</code> and <code>book/</code> from the build, and defines two collections:</p>
 <table>
 <thead>
 <tr>
@@ -1247,9 +1348,48 @@ If it applies to one page only, it belongs in that page's <code>&lt;style&gt;</c
 </tr>
 </tbody>
 </table>
-<p>It also defines the <code>pad</code> filter, which turns <code>7</code> into <code>07</code>, and the <code>findByPart</code> filter, which finds a post by its <code>part</code> number. The build output goes to <code>_site/</code>.</p>
+<p>It also defines:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drafts</code> preprocessor</td>
+<td>Leaves out any file marked <code>draft: true</code> from production builds. Under <code>npm start</code> it still renders</td>
+</tr>
+<tr>
+<td><code>series</code> global data</td>
+<td>Reads the series name, total and blog URL from <code>blog/posts/posts.json</code> and gives them to every page</td>
+</tr>
+<tr>
+<td><code>hashed</code> filter</td>
+<td>Turns <code>/styles.css</code> into <code>/styles.css?v=</code> plus a 10-character hash of the file, so a changed file gets a new URL. A path that does not exist fails the build</td>
+</tr>
+<tr>
+<td><code>pad</code> filter</td>
+<td>Turns <code>7</code> into <code>07</code></td>
+</tr>
+<tr>
+<td><code>findByPart</code> filter</td>
+<td>Finds a post by its <code>part</code> number</td>
+</tr>
+<tr>
+<td><code>isoDate</code> filter</td>
+<td>Turns a <code>publishDate</code> such as <code>October 4, 2026</code> into <code>2026-10-04</code>. Any other form fails the build</td>
+</tr>
+<tr>
+<td><code>jsonString</code> filter</td>
+<td>Writes a string as a JSON literal for structured data. A value containing an HTML entity fails the build</td>
+</tr>
+</tbody>
+</table>
+<p><code>404.html</code> is not copied. It is a template with <code>permalink: /404.html</code>, so that its stylesheet links can use the <code>hashed</code> filter. The build output goes to <code>_site/</code>.</p>
 <h3 id="packagejson">package.json</h3>
-<p>Declares the only dependency, <code>@11ty/eleventy</code> 3.1.6, and two scripts:</p>
+<p>Declares three devDependencies, <code>@11ty/eleventy</code> 3.1.6, <code>gray-matter</code> 4.0.3 and <code>htmlparser2</code> 7.2.0, and two scripts. No tracked file in the repository imports <code>gray-matter</code> or <code>htmlparser2</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1273,9 +1413,9 @@ If it applies to one page only, it belongs in that page's <code>&lt;style&gt;</c
 </table>
 <p><code>package-lock.json</code> pins the exact versions that <code>npm ci</code> installs.</p>
 <h3 id="_includeslayoutsposthtml">_includes/layouts/post.html</h3>
-<p>The shared layout for every blog post. It renders the head and meta tags, navigation, banner, hero, part navigation, the post body, the "Continue the series" cards, comments, newsletter and footer. Previous and next links come from the <code>postsAsc</code> collection, by <code>part</code> number.</p>
+<p>The shared layout for every blog post. It renders the head and meta tags, the Cloudflare Web Analytics snippet, navigation, banner, hero, part navigation, the post body, the "Continue the series" cards, comments, a block that links to the free book, and the post footer. Previous and next links come from the <code>postsAsc</code> collection, by <code>part</code> number.</p>
 <h3 id="githubworkflowsdeployyml">.github/workflows/deploy.yml</h3>
-<p>The workflow <strong>Build and Deploy to GitHub Pages</strong>. Every push to <code>main</code> installs dependencies with <code>npm ci</code>, builds with Eleventy on Node 22, and deploys <code>_site/</code> to GitHub Pages. See <a href="../deployment/">Deployment</a>.</p>
+<p>The workflow <strong>Build and Deploy to GitHub Pages</strong>. Every push to <code>main</code> installs dependencies with <code>npm ci</code> on Node 22, runs <code>bash scripts/drift-check.sh</code>, builds with Eleventy, and deploys <code>_site/</code> to GitHub Pages. A pull request into <code>main</code> runs the same checks and build, but uploads and deploys nothing. See <a href="../deployment/">Deployment</a>.</p>
 <h3 id="scripts">scripts/</h3>
 <p>Maintenance scripts. Eleventy ignores this folder, so nothing in it is published.</p>
 <ul>
@@ -1294,13 +1434,22 @@ service in full: deliverables, pricing, FAQ, and booking CTA. Follows
 the standard page structure convention.</p>
 <h3 id="auditindexhtml">audit/index.html</h3>
 <p>The audit page at <code>/audit/</code>. A standalone booking page linked from the
-nav and CTA sections. Contains the Calendly embed and supporting copy.
-Follows the standard page structure convention.</p>
+nav and CTA sections. Contains the health check, the audit scope and price,
+and Calendly booking links. There is no Calendly embed. Follows the
+standard page structure convention.</p>
 <h3 id="blogindexhtml">blog/index.html</h3>
-<p>The blog index at <code>/blog/</code>. The featured post, the series navigation strip and the article grid are generated from the posts collection, so publishing a post needs no edit here. The hero, the newsletter embed and the "Coming next" card are written by hand.</p>
+<p>The blog index at <code>/blog/</code>. The featured post, the series navigation strip and the article grid are generated from the posts collection, so publishing a post needs no edit here. The hero, the block that links to the free book and the "Coming next" card are written by hand.</p>
 <h3 id="blogpostsslugindexhtml">blog/posts/[slug]/index.html</h3>
 <p>Each blog post lives in its own folder. The folder name is the URL slug.
 The file holds front matter and the body HTML only. The shared layout adds everything else at build time. See <a href="../content-guide/#adding-a-blog-post">Content Guide</a> for the front matter fields.</p>
+<h3 id="_includespartialssite-footernjk">_includes/partials/site-footer.njk</h3>
+<p>The site footer, included by the homepage, work, services, audit, blog index, privacy and book pages. Its styles are the <code>.f-</code> rules in <code>styles.css</code>. Blog posts use their own footer in <code>_includes/layouts/post.html</code>, and <code>404.html</code> has no footer.</p>
+<h3 id="assetsjsrevealjs">assets/js/reveal.js</h3>
+<p>The scroll reveal, loaded by every page that uses <code>data-reveal</code>. See <a href="../javascript/#scroll-reveal">JavaScript: Scroll reveal</a>.</p>
+<h3 id="book-landingindexhtml">book-landing/index.html</h3>
+<p>The free book page. It sets <code>permalink: /book/index.html</code>, because the build ignores <code>book/</code>. It is the one page without the Cloudflare Web Analytics snippet.</p>
+<h3 id="privacyindexhtml">privacy/index.html</h3>
+<p>The privacy notice at <code>/privacy/</code>. It states what the site and the book page collect, including what Cloudflare Web Analytics counts. Update it, and its "Last updated" date, whenever a service that handles visitor data changes.</p>
 <h3 id="cname">CNAME</h3>
 <p>Declares <code>douglasebhoman.com</code> as the custom domain for GitHub Pages.
 Must match the DNS CNAME record in Cloudflare. Do not edit this file
@@ -1505,13 +1654,18 @@ Reference these tokens in all new CSS. Do not use raw hex values.</p>
 <tbody>
 <tr>
 <td>Desktop</td>
-<td>Above <code>768px</code></td>
-<td>Full layout: two-column sections, side-by-side footer grid, inline nav links</td>
+<td>Above <code>879px</code></td>
+<td>Inline nav links. On the homepage, inline nav links and the Search button need <code>1080px</code> and above</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td><code>879px</code> and below, or <code>1079px</code> and below on the homepage</td>
+<td>Nav collapses to the hamburger menu, and the Search button and social icons are hidden</td>
 </tr>
 <tr>
 <td>Mobile</td>
 <td><code>768px</code> and below</td>
-<td>Nav collapses to hamburger menu, footer grid stacks to single column, hero stats switch to 2×2 grid, about section drops to single column</td>
+<td>Two-column sections drop to one column, hero stats switch to a 2×2 grid, about section drops to single column</td>
 </tr>
 <tr>
 <td>Small mobile</td>
@@ -1540,7 +1694,7 @@ Reference these tokens in all new CSS. Do not use raw hex values.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 4, 2026 10:19:25 UTC">October 4, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:40:05 UTC">December 25, 2026</span>
   </span>
 
     
