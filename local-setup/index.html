@@ -761,19 +761,24 @@
 <h2 id="step-by-step-guide">Step-by-step guide</h2>
 <ol>
 <li>
-<p>Clone the repository and move into it:</p>
+<p>Clone the repository:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Douglasebhoman/douglasebhoman.github.io.git
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>douglasebhoman.github.io
+</code></pre></div>
+<p>Already cloned? Run <code>git pull</code> in the folder instead.</p>
+</li>
+<li>
+<p>Move into the folder:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>douglasebhoman.github.io
 </code></pre></div>
 </li>
 <li>
 <p>Install the exact dependency versions from the lockfile:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npm<span class="w"> </span>ci
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>npm<span class="w"> </span>ci
 </code></pre></div>
 </li>
 <li>
 <p>Start the local server:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>npm<span class="w"> </span>start
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>npm<span class="w"> </span>start
 </code></pre></div>
 <p>This runs <code>eleventy --serve</code>. It builds the site into <code>_site/</code>, serves it, and rebuilds when you save a file.</p>
 </li>
@@ -840,11 +845,11 @@
 </tbody>
 </table>
 <h2 id="build-without-serving">Build without serving</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>npm<span class="w"> </span>run<span class="w"> </span>build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npm<span class="w"> </span>run<span class="w"> </span>build
 </code></pre></div>
 <p>This writes the site to <code>_site/</code> exactly as the deploy workflow does. Use it to confirm a change builds cleanly before you push. <code>_site/</code> is ignored by Git and must never be edited by hand or committed.</p>
 <h2 id="check-for-outdated-claims">Check for outdated claims</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bash<span class="w"> </span>scripts/drift-check.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>bash<span class="w"> </span>scripts/drift-check.sh
 </code></pre></div>
 <p>The script fails if a page contains a claim that no longer matches the verifiable record. It must print <code>drift-check: clean</code> before you merge.</p>
 <h2 id="notes">Notes</h2>
@@ -873,7 +878,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:40:05 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 20:23:41 UTC">December 25, 2026</span>
   </span>
 
     
