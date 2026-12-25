@@ -11,7 +11,7 @@ For JavaScript interactions, see [JavaScript](javascript.md).
 
 ## Adding a blog post
 
-A post is one file: `blog/posts/<slug>/index.html`. It contains front matter and the body HTML only. The shared layout, `_includes/layouts/post.html`, adds the head, navigation, hero, series navigation, comments, newsletter and footer at build time. Do not paste a page shell into a post.
+A post is one file: `blog/posts/<slug>/index.html`. It contains front matter and the body HTML only. The shared layout, `_includes/layouts/post.html`, adds the head, navigation, hero, series navigation, comments, the block that links to the free book, and the footer at build time. Do not paste a page shell into a post.
 
 Publishing a post updates the blog index, the work page's "Latest writing" strip, the neighbouring posts' previous and next links, and the sitemap. You do not edit any of them.
 
@@ -77,10 +77,8 @@ Structured data cannot contain HTML entities such as `&rsquo;`, because a browse
 | `keywords` | A list of strings, added to the structured data |
 | `citation` | A string, or a list of strings, added to the structured data |
 | `draft` | See [Drafts](#drafts) |
-| `newsletterShowLabel` | `true` shows the "Stay current" label above the newsletter block |
-| `newsletterTitleTag` | The HTML tag for the newsletter heading. Without it, the heading is a `p` |
-| `newsletterBtnClass` | The class of the newsletter block's booking button. Without it, the class is `btn-ghost-light` |
-| `newsletterNoTarget` | `true` opens the booking link in the same tab |
+| `newsletterTitleTag` | The HTML tag for the heading of the book block near the end of the post. Without it, the heading is a `p` |
+| `newsletterBtnClass` | The class of the book block's **Read it** button, which links to `/book/`. Without it, the class is `btn-ghost-light` |
 
 ### 3. Write the body
 
@@ -130,42 +128,24 @@ The work page lives at `work/index.html`.
 Each card follows this structure:
 
 ```html
-<a href="/your-portfolio-piece/" class="work-card reveal reveal-d1">
-  <div class="work-banner">
-    <img class="work-banner-img"
-      src="../assets/images/your-card-image.png"
-      alt="Alt text" />
-    <span class="work-banner-tag">Category</span>
-  </div>
-  <div class="work-body">
-    <div class="work-num">0?</div>
-    <div class="work-tags">
-      <span class="work-tag">Tag One</span>
-      <span class="work-tag">Tag Two</span>
-    </div>
-    <p class="work-ctitle">Portfolio Piece Title</p>
-    <div class="work-ba">
-      <div class="work-ba-block before">
-        <p class="work-ba-label">The problem</p>
-        <p class="work-ba-text">One sentence describing the problem.</p>
-      </div>
-      <div class="work-ba-block">
-        <p class="work-ba-label after">What I built</p>
-        <p class="work-ba-text">One sentence describing what you built.</p>
-      </div>
-    </div>
-    <p class="work-outcome"><strong>Result:</strong> One sentence outcome.</p>
-    <div class="work-foot">
-      <span class="work-link">Read the documentation</span>
-      <span class="work-arrow">→</span>
+<a href="https://douglasebhoman.com/your-portfolio-piece/" target="_blank" rel="noopener noreferrer" class="work-full-card" data-tags="guide" data-reveal>
+  <div class="work-full-card-image"><img src="../assets/images/your-card-image.png" alt="Alt text" loading="lazy" width="800" height="420"></div>
+  <div class="work-full-card-body">
+    <div class="work-full-card-meta"><span class="work-full-card-num">0?</span><span class="work-full-card-type">Category</span></div>
+    <h2 class="work-full-card-title">Portfolio Piece Title</h2>
+    <p class="work-full-card-desc">Two or three sentences describing the piece.</p>
+    <div class="work-full-card-footer">
+      <div class="work-full-card-tags"><span class="tag">Tag One</span><span class="tag">Tag Two</span></div>
+      <span class="work-full-card-arrow">&rarr;</span>
     </div>
   </div>
 </a>
 ```
 
 Rules:
-- Increment `work-num` sequentially
-- Use `reveal-d1` and `reveal-d2` alternately for staggered animation
+- Increment `work-full-card-num` sequentially
+- Alternate `data-reveal` and `data-reveal="1"`, so the right-hand card of each row follows its neighbour by 100ms
+- Set `data-tags` to one or more of the filter values in the filter bar: `docs-as-code`, `api`, `guide`, `architecture`
 - Add the card image to `assets/images/` before pushing
 - If the piece has its own URL, follow [Publishing Checklist: Add or remove a portfolio piece](publishing-checklist.md#add-or-remove-a-portfolio-piece)
 
@@ -173,11 +153,11 @@ Rules:
 
 Removing a card requires four steps beyond deleting the block:
 
-1. **Resequence the work numbers**: update every `work-num` value so
-   the sequence is unbroken. If you remove card 03, cards 04, 05, and 06
-   become 03, 04, and 05.
-2. **Rebalance the reveal delay classes**: check that `reveal-d1` and
-   `reveal-d2` still alternate correctly across the remaining cards.
+1. **Resequence the work numbers**: update every `work-full-card-num`
+   value so the sequence is unbroken. If you remove card 03, cards 04, 05,
+   and 06 become 03, 04, and 05.
+2. **Rebalance the reveal delays**: check that `data-reveal` and
+   `data-reveal="1"` still alternate correctly across the remaining cards.
 3. **Check the homepage**: if the removed piece appeared in the selected
    work grid on `index.html`, replace it with another piece or remove
    the card from that grid too.
@@ -191,9 +171,8 @@ The services page lives at `services/index.html`.
 
 The page documents the Documentation Audit service. If the pricing,
 deliverables, or FAQ change, edit the relevant section directly in
-`services/index.html`. All written content is hardcoded HTML. The one
-dynamic component is the Calendly booking embed. It loads from an
-external script and renders the booking widget at runtime.
+`services/index.html`. All written content is hardcoded HTML. The
+booking buttons are plain links to Calendly. There is no Calendly embed.
 
 If the Calendly booking link changes, follow [Publishing Checklist: Change the booking link](publishing-checklist.md#change-the-booking-link).
 
@@ -213,8 +192,11 @@ see [JavaScript](javascript.md).
 ### Updating the selected work grid
 
 The homepage displays four selected work cards. To swap a card, find the
-relevant `.work-card` block in `index.html` and replace its content.
-Follow the same card structure as the work page above.
+relevant `.work-card` block in `index.html` and replace its content. The
+homepage cards have their own structure (`work-banner`, `work-num`,
+`work-tags`, `work-ba`, `work-outcome`), not the work page's
+`work-full-card`, so copy an existing homepage card. They alternate
+`data-reveal="1"` and `data-reveal="2"`.
 
 ### Updating the social proof carousel
 
@@ -236,27 +218,23 @@ directly. Each string supports `\n` for line breaks.
 
 The availability indicator appears in two places on the homepage:
 
-- Hero badge: `<div class="hero-badge">`
-- Footer: `<div class="f-avail">`
+- Hero badge: `<div class="hero-badge">` in `index.html`
+- Footer: `<div class="f-avail">` in `_includes/partials/site-footer.njk`
 
-Update both when availability changes.
+Update both when availability changes. The footer change reaches every page
+that includes the partial.
 
 ---
 
 ## Updating the footer
 
-Blog post footers come from the shared layout, `_includes/layouts/post.html`. A change there reaches every post at the next build, so posts are not in the list below.
+The site has two footers.
 
-The footer on every other page is hard-coded in that page. It is not a shared component. If the footer content changes (navigation links, contact details, copyright year or tagline), apply the change to each of these files by hand:
-
-- `index.html`
-- `work/index.html`
-- `services/index.html`
-- `audit/index.html`
-- `blog/index.html`
-- `_includes/layouts/post.html`, for blog posts
+| Footer | Source | Used by |
+| --- | --- | --- |
+| Site footer | `_includes/partials/site-footer.njk` | The homepage, work, services, audit, blog index, privacy and book pages, each through `{% include "partials/site-footer.njk" %}` |
+| Post footer | `_includes/layouts/post.html` | Every blog post |
 
 `404.html` has no footer.
 
-Use VS Code's global find and replace (`⌘⇧H` on Mac, `Ctrl+Shift+H` on
-Windows) to apply footer changes across all files simultaneously.
+To change the navigation links, contact details, copyright year, tagline or availability line on the seven main pages, edit `site-footer.njk` once. Its styles are the `.f-` rules in `styles.css`. To change the post footer, edit `post.html`. If a change applies to both, for example the copyright year, edit both files.

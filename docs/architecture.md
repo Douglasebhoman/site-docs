@@ -8,9 +8,9 @@ Every page on this site follows the same structural rule without exception:
 | --- | --- |
 | Global styles | `styles.css`, linked from every page |
 | Page-specific styles | `<style>` block in `<head>` of each page |
-| JavaScript interactions | `<script>` block before `</body>` of each page |
+| JavaScript interactions | `<script>` block before `</body>` of each page, except the scroll reveal, which every page that uses it loads from `assets/js/reveal.js` |
 | No per-page CSS files | All page-specific overrides stay inline |
-| No external JS libraries | All interactions are vanilla JavaScript |
+| No external JS libraries | All interactions are vanilla JavaScript. The only third-party scripts are the Cloudflare Web Analytics beacon, Giscus on blog posts and the EmailOctopus form on `/book/` |
 
 When editing any page, follow this convention. Do not move styles to
 `styles.css` unless they apply to every page on the site.
@@ -23,11 +23,18 @@ douglasebhoman.github.io/
 │   └── workflows/
 │       └── deploy.yml           Builds the site with Eleventy and deploys it to GitHub Pages
 ├── _includes/
-│   └── layouts/
-│       └── post.html            Shared layout for every blog post
+│   ├── layouts/
+│   │   └── post.html            Shared layout for every blog post
+│   └── partials/
+│       ├── health-check.njk     The health check, included by the homepage and the audit page
+│       ├── post-jsonld.njk      Structured data for each blog post
+│       └── site-footer.njk      The footer shared by seven pages
 ├── assets/
 │   ├── files/                   Downloadable files, such as the CV
-│   └── images/                  Images, card images and share images
+│   ├── fonts/                   Self-hosted WOFF2 fonts and fonts.css
+│   ├── images/                  Images, card images and share images
+│   └── js/
+│       └── reveal.js            The scroll reveal, shared by every page that uses data-reveal
 ├── audit/
 │   └── index.html
 ├── blog/
@@ -35,6 +42,10 @@ douglasebhoman.github.io/
 │   └── posts/
 │       └── <slug>/
 │           └── index.html       One folder per post: front matter and body only
+├── book-landing/
+│   └── index.html               The free book page, published at /book/
+├── privacy/
+│   └── index.html               The privacy notice
 ├── scripts/
 │   ├── drift-check.sh           Fails on outdated or unverifiable claims
 │   └── og/                      Share card sources, never published
@@ -62,10 +73,12 @@ The documentation you are reading lives in the separate [site-docs](https://gith
 
 ### index.html
 
-The homepage. Contains all homepage sections inline: hero, gold strip,
-impact metrics, about, health check widget, selected work, writing samples,
-documentation audit, process steps, social proof, final CTA, and footer.
-The most JavaScript-heavy page on the site. See [JavaScript](javascript.md)
+The homepage. Contains the homepage sections inline: hero, gold strip,
+impact metrics, about, selected work, writing samples, documentation audit,
+process steps, social proof and final CTA. The health check comes from
+`_includes/partials/health-check.njk` and the footer from
+`_includes/partials/site-footer.njk`. It is the only page with the command
+palette, and the most JavaScript-heavy page on the site. See [JavaScript](javascript.md)
 for full interaction documentation.
 
 ### styles.css
@@ -77,18 +90,30 @@ If it applies to one page only, it belongs in that page's `<style>` block.
 
 ### eleventy.config.js
 
-The Eleventy configuration. It lists the files copied to the build unchanged (`assets/`, `CNAME`, `.nojekyll`, `robots.txt`, `styles.css`, `404.html`, and any `.ico`, `.png` or `.webmanifest` file in the root), excludes `node_modules/`, `_site/`, `README.md` and `scripts/` from the build, and defines two collections:
+The Eleventy configuration. It lists the files copied to the build unchanged (`assets/`, `CNAME`, `.nojekyll`, `robots.txt`, `styles.css`, and any `.ico`, `.png` or `.webmanifest` file in the root), excludes `node_modules/`, `_site/`, `README.md`, `CLAUDE.md`, `scripts/` and `book/` from the build, and defines two collections:
 
 | Collection | Contents | Order |
 | --- | --- | --- |
 | `posts` | Every `blog/posts/*/index.html` that has a `part` value and is not marked `draft: true` | Newest first |
 | `postsAsc` | The same posts | Oldest first |
 
-It also defines the `pad` filter, which turns `7` into `07`, and the `findByPart` filter, which finds a post by its `part` number. The build output goes to `_site/`.
+It also defines:
+
+| Item | What it does |
+| --- | --- |
+| `drafts` preprocessor | Leaves out any file marked `draft: true` from production builds. Under `npm start` it still renders |
+| `series` global data | Reads the series name, total and blog URL from `blog/posts/posts.json` and gives them to every page |
+| `hashed` filter | Turns `/styles.css` into `/styles.css?v=` plus a 10-character hash of the file, so a changed file gets a new URL. A path that does not exist fails the build |
+| `pad` filter | Turns `7` into `07` |
+| `findByPart` filter | Finds a post by its `part` number |
+| `isoDate` filter | Turns a `publishDate` such as `October 4, 2026` into `2026-10-04`. Any other form fails the build |
+| `jsonString` filter | Writes a string as a JSON literal for structured data. A value containing an HTML entity fails the build |
+
+`404.html` is not copied. It is a template with `permalink: /404.html`, so that its stylesheet links can use the `hashed` filter. The build output goes to `_site/`.
 
 ### package.json
 
-Declares the only dependency, `@11ty/eleventy` 3.1.6, and two scripts:
+Declares three devDependencies, `@11ty/eleventy` 3.1.6, `gray-matter` 4.0.3 and `htmlparser2` 7.2.0, and two scripts. No tracked file in the repository imports `gray-matter` or `htmlparser2`.
 
 | Script | Command | Use |
 | --- | --- | --- |
@@ -99,11 +124,11 @@ Declares the only dependency, `@11ty/eleventy` 3.1.6, and two scripts:
 
 ### _includes/layouts/post.html
 
-The shared layout for every blog post. It renders the head and meta tags, navigation, banner, hero, part navigation, the post body, the "Continue the series" cards, comments, newsletter and footer. Previous and next links come from the `postsAsc` collection, by `part` number.
+The shared layout for every blog post. It renders the head and meta tags, the Cloudflare Web Analytics snippet, navigation, banner, hero, part navigation, the post body, the "Continue the series" cards, comments, a block that links to the free book, and the post footer. Previous and next links come from the `postsAsc` collection, by `part` number.
 
 ### .github/workflows/deploy.yml
 
-The workflow **Build and Deploy to GitHub Pages**. Every push to `main` installs dependencies with `npm ci`, builds with Eleventy on Node 22, and deploys `_site/` to GitHub Pages. See [Deployment](deployment.md).
+The workflow **Build and Deploy to GitHub Pages**. Every push to `main` installs dependencies with `npm ci` on Node 22, runs `bash scripts/drift-check.sh`, builds with Eleventy, and deploys `_site/` to GitHub Pages. A pull request into `main` runs the same checks and build, but uploads and deploys nothing. See [Deployment](deployment.md).
 
 ### scripts/
 
@@ -129,17 +154,34 @@ the standard page structure convention.
 ### audit/index.html
 
 The audit page at `/audit/`. A standalone booking page linked from the
-nav and CTA sections. Contains the Calendly embed and supporting copy.
-Follows the standard page structure convention.
+nav and CTA sections. Contains the health check, the audit scope and price,
+and Calendly booking links. There is no Calendly embed. Follows the
+standard page structure convention.
 
 ### blog/index.html
 
-The blog index at `/blog/`. The featured post, the series navigation strip and the article grid are generated from the posts collection, so publishing a post needs no edit here. The hero, the newsletter embed and the "Coming next" card are written by hand.
+The blog index at `/blog/`. The featured post, the series navigation strip and the article grid are generated from the posts collection, so publishing a post needs no edit here. The hero, the block that links to the free book and the "Coming next" card are written by hand.
 
 ### blog/posts/[slug]/index.html
 
 Each blog post lives in its own folder. The folder name is the URL slug.
 The file holds front matter and the body HTML only. The shared layout adds everything else at build time. See [Content Guide](content-guide.md#adding-a-blog-post) for the front matter fields.
+
+### _includes/partials/site-footer.njk
+
+The site footer, included by the homepage, work, services, audit, blog index, privacy and book pages. Its styles are the `.f-` rules in `styles.css`. Blog posts use their own footer in `_includes/layouts/post.html`, and `404.html` has no footer.
+
+### assets/js/reveal.js
+
+The scroll reveal, loaded by every page that uses `data-reveal`. See [JavaScript: Scroll reveal](javascript.md#scroll-reveal).
+
+### book-landing/index.html
+
+The free book page. It sets `permalink: /book/index.html`, because the build ignores `book/`. It is the one page without the Cloudflare Web Analytics snippet.
+
+### privacy/index.html
+
+The privacy notice at `/privacy/`. It states what the site and the book page collect, including what Cloudflare Web Analytics counts. Update it, and its "Last updated" date, whenever a service that handles visitor data changes.
 
 ### CNAME
 
@@ -212,6 +254,7 @@ Reference these tokens in all new CSS. Do not use raw hex values.
 
 | Breakpoint | Width | What changes |
 | --- | --- | --- |
-| Desktop | Above `768px` | Full layout: two-column sections, side-by-side footer grid, inline nav links |
-| Mobile | `768px` and below | Nav collapses to hamburger menu, footer grid stacks to single column, hero stats switch to 2×2 grid, about section drops to single column |
+| Desktop | Above `879px` | Inline nav links. On the homepage, inline nav links and the Search button need `1080px` and above |
+| Navigation | `879px` and below, or `1079px` and below on the homepage | Nav collapses to the hamburger menu, and the Search button and social icons are hidden |
+| Mobile | `768px` and below | Two-column sections drop to one column, hero stats switch to a 2×2 grid, about section drops to single column |
 | Small mobile | `480px` and below | Reduced padding, smaller type scale, single-column contact grid |

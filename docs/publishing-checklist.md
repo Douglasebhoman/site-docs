@@ -38,7 +38,9 @@ Manual steps:
 - [ ] Create the page.
 - [ ] Add its URL and date to the hand-written entries in `sitemap.njk`.
 - [ ] Add Open Graph tags and a share image. See `scripts/og/README.md`.
-- [ ] Add it to the navigation and footer on every top-level page, if it belongs there.
+- [ ] Add the Cloudflare Web Analytics snippet immediately before `</head>`, copied from an existing page such as `services/index.html`, unless the page must not be counted. If what is counted changes, update "What this website counts" in `privacy/index.html` and its "Last updated" date.
+- [ ] If it belongs in the footer, add it to `_includes/partials/site-footer.njk`. If it belongs in the navigation, add it to the nav on every top-level page.
+- [ ] If it should be in the homepage command palette, add an item to `cmdItems` in `index.html`. See [JavaScript: Command palette](javascript.md#command-palette).
 
 ## Remove or rename a page
 
@@ -48,33 +50,33 @@ Manual steps:
 ## Add or remove a portfolio piece
 
 - [ ] Edit the card in `work/index.html`. See [Content Guide: Updating the work page](content-guide.md#updating-the-work-page).
-- [ ] Resequence every `work-num` and rebalance `reveal-d1` and `reveal-d2`.
-- [ ] Update the piece count wherever it appears: the work page hero headline and stat, the work page meta, Open Graph and Twitter descriptions, the homepage hero stat, the homepage "Facts" metric card, and the "All six portfolio pieces" line in the homepage social proof section.
+- [ ] Resequence every `work-full-card-num` and rebalance `data-reveal` and `data-reveal="1"`.
+- [ ] Update the piece count wherever it appears: the work page hero headline and stat, the work page meta, Open Graph and Twitter descriptions, the homepage hero stat, the homepage "Facts" metric card, the "All six portfolio pieces" line in the homepage social proof section, and the "Six live projects" description of the **View selected work** item in `cmdItems` in `index.html`.
 - [ ] Update the homepage selected work grid, if the piece appears there.
 - [ ] Add or remove its entry in `sitemap.njk`, if it has its own URL on `douglasebhoman.com`.
 
 ## Change the audit price or packages
 
-Buttons do not show a price. The price appears on the price blocks, in statistics and in page descriptions. Most pages write it as `&euro;300`, and the audit page descriptions write it as `€300`, so search for both.
+Buttons do not show a price. The price, currently €1,500, appears on the price blocks, in statistics and in page descriptions. Most pages write it as `&euro;1,500`, and the audit page descriptions write it as `€1,500`, so search for both.
 
-- [ ] Find every instance: `grep -rnE "(&euro;|€)300" --include="*.html" .`
-- [ ] `index.html`: hero stat, the "Facts" metric note, both audit price cards, the social proof figure, meta description and `og:description`.
-- [ ] `services/index.html`: hero statistic, hero card, price block, FAQ, meta description.
-- [ ] `audit/index.html`: price block, meta and share descriptions.
+- [ ] Find every instance: `grep -rnE "(&euro;|€)1,500" --include="*.html" --include="*.njk" .` Today this finds 18.
+- [ ] `index.html`: hero stat, the "Facts" metric note, the audit price, the social proof figure, the final CTA price, meta description and `og:description`.
+- [ ] `services/index.html`: hero statistic, hero card, price block, the FAQ question and answer, meta description.
+- [ ] `audit/index.html`: price block, meta description, `og:description` and `twitter:description`.
 - [ ] `work/index.html`: the line above the audit button.
-- [ ] The platform note beneath each price card, if the Upwork packages changed.
+- [ ] If the scope or delivery time changes, check the audit copy in `_includes/partials/health-check.njk` and the second and third typewriter snippets in `twSnippets` in `index.html`.
 - [ ] Update LinkedIn (Experience entry and Featured description) to match.
 
 ## Change availability
 
 - [ ] `index.html` hero badge (`.hero-badge`).
-- [ ] The footer availability line (`.f-avail`) in `index.html`, `work/index.html`, `services/index.html`, `audit/index.html` and `blog/index.html`.
+- [ ] The footer availability line (`.f-avail`) in `_includes/partials/site-footer.njk`. This one file covers every page that has the site footer.
 - [ ] "Limited availability" notes in both audit sections of `index.html`.
 
 ## Change the booking link
 
 - [ ] Find every instance: `grep -rn "calendly.com/douglas-douglasebhoman" --include="*.html" .`
-- [ ] Update each one, including the embed on `audit/index.html` and the button in `_includes/layouts/post.html`.
+- [ ] Update each one, including `_includes/partials/site-footer.njk`, `_includes/partials/health-check.njk`, the nav button in `_includes/layouts/post.html` and the **Book the Documentation Audit** item in `cmdItems` in `index.html`. Add `--include="*.njk"` to the search to find the partials.
 
 ## Add a new claim about experience, clients or results
 
